@@ -1,0 +1,72 @@
+<Page
+    x:Class="V2Camel.Windows.Views.ConfigsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Padding="24,16,24,20" RowSpacing="12" MaxWidth="1120">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header & Action Bar -->
+        <Grid Grid.Row="0">
+            <StackPanel>
+                <TextBlock Text="Configs &amp; Subscriptions" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock x:Name="CountSubtitle" Text="0 configs" FontSize="12" Opacity="0.7" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Click="ImportClipboard_Click" Style="{StaticResource AccentButtonStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE77F;" FontSize="14" />
+                        <TextBlock Text="Paste Link" />
+                    </StackPanel>
+                </Button>
+                <Button Click="AddSubscription_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE71B;" FontSize="14" />
+                        <TextBlock Text="Add Sub" />
+                    </StackPanel>
+                </Button>
+                <Button Click="AddManual_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE710;" FontSize="14" />
+                        <TextBlock Text="Manual" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="SyncSubsButton" Click="SyncSubs_Click" ToolTipService.ToolTip="Sync All Subscriptions">
+                    <FontIcon Glyph="&#xE895;" FontSize="14" />
+                </Button>
+                <Button x:Name="PingAllButton" Click="PingAll_Click" ToolTipService.ToolTip="Ping All Visible">
+                    <FontIcon Glyph="&#xE968;" FontSize="14" />
+                </Button>
+                <Button ToolTipService.ToolTip="More Actions">
+                    <FontIcon Glyph="&#xE712;" FontSize="14" />
+                    <Button.Flyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem Text="Sort by Ping" Click="SortByPing_Click" />
+                            <MenuFlyoutItem Text="Remove Duplicates" Click="RemoveDuplicates_Click" />
+                            <MenuFlyoutItem Text="Remove Unreachable" Click="RemoveUnreachable_Click" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Subscription Filter & Quota Strip -->
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="SubFilterPanel" Orientation="Horizontal" Spacing="8" />
+        </ScrollViewer>
+
+        <!-- Search Box -->
+        <TextBox Grid.Row="2" x:Name="SearchBox" PlaceholderText="Search configs by name, server, or protocol…" TextChanged="SearchBox_TextChanged" />
+
+        <!-- Configs List -->
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="ProfilesListPanel" Spacing="8" Padding="0,0,0,16" />
+        </ScrollViewer>
+    </Grid>
+</Page>

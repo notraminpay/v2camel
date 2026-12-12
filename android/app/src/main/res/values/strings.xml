@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">V2Camel</string>
+    <string name="notif_channel_vpn">V2Camel Connection</string>
+    <string name="notif_action_stop">Disconnect</string>
+    <string name="notif_action_restart">Reconnect</string>
+</resources>

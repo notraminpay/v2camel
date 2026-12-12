@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "V2Camel.Windows", "V2Camel.Windows\V2Camel.Windows.csproj", "{B4C2A10E-9F5A-4E88-A8D1-5C7C4B1A2D91}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|ARM64 = Debug|ARM64
+		Debug|x64 = Debug|x64
+		Release|ARM64 = Release|ARM64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B4C2A10E-9F5A-4E88-A8D1-5C7C4B1A2D91}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{B4C2A10E-9F5A-4E88-A8D1-5C7C4B1A2D91}.Debug|ARM64.Build.0 = Debug|ARM64
+		{B4C2A10E-9F5A-4E88-A8D1-5C7C4B1A2D91}.Debug|x64.ActiveCfg = Debug|x64
+		{B4C2A10E-9F5A-4E88-A8D1-5C7C4B1A2D91}.Debug|x64.Build.0 = Debug|x64
+		{B4C2A10E-9F5A-4E88-A8D1-5C7C4B1A2D91}.Release|ARM64.ActiveCfg = Release|ARM64
+		{B4C2A10E-9F5A-4E88-A8D1-5C7C4B1A2D91}.Release|ARM64.Build.0 = Release|ARM64
+		{B4C2A10E-9F5A-4E88-A8D1-5C7C4B1A2D91}.Release|x64.ActiveCfg = Release|x64
+		{B4C2A10E-9F5A-4E88-A8D1-5C7C4B1A2D91}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+EndGlobal

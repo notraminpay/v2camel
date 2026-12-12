@@ -1,0 +1,71 @@
+# ============================================================================
+# V2Camel .gitignore (Cross-Platform: Android, Windows, macOS)
+# ============================================================================
+
+# --- Android / Gradle / Kotlin ---
+android/.gradle/
+android/.kotlin/
+android/app/build/
+android/build/
+android/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Downloaded native binaries & GeoIP/GeoSite data (fetch via android/scripts/fetch-native-deps.ps1)
+android/app/libs/*.aar
+android/app/src/main/assets/geoip.dat
+android/app/src/main/assets/geosite.dat
+
+# --- Windows / Visual Studio / WinUI / .NET / C++ ---
+windows/.vs/
+windows/**/bin/
+windows/**/obj/
+windows/**/x64/
+windows/**/x86/
+windows/**/ARM64/
+windows/**/Debug/
+windows/**/Release/
+windows/**/AppPackages/
+windows/**/BundleArtifacts/
+windows/**/packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+
+# --- macOS / Xcode / Swift ---
+mac/.build/
+mac/**/DerivedData/
+mac/**/xcuserdata/
+mac/**/*.xcuserstate
+mac/**/*.moved-aside
+mac/**/*.hmap
+mac/**/*.ipa
+mac/**/*.dSYM.zip
+mac/**/*.dSYM
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- Keystores, Certificates & Secrets ---
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+.env
+.env.*
+
+# --- IDEs & Editors ---
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+Thumbs.db
+desktop.ini

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Fluent Blue rounded background -->
+    <path
+        android:fillColor="#0078D4"
+        android:pathData="M24,0 L84,0 A24,24 0 0 1 108,24 L108,84 A24,24 0 0 1 84,108 L24,108 A24,24 0 0 1 0,84 L0,24 A24,24 0 0 1 24,0 Z" />
+    <!-- Subtle inner light glow -->
+    <path
+        android:fillColor="#1AFFFFFF"
+        android:pathData="M54,14 A40,40 0 1 0 54,94 A40,40 0 1 0 54,14 Z" />
+    <!-- Minimalist Fluent Camel Silhouette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M29,76 L29,57 C29,51 33,47 37,47 C40,47 42,41 46,38 C50,35 54,37 56,43 C58,47 61,48 64,45 C67,42 69,36 72,33 C75,30 80,31 82,34 C83,36 82,39 79,39 L75,39 C73,41 72,49 69,55 C67,59 64,61 61,61 L61,76 L56,76 L56,62 L44,62 L44,76 L39,76 L39,62 L34,62 L34,76 Z" />
+</vector>

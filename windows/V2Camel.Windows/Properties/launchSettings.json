@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "V2Camel.Windows (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "V2Camel.Windows (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

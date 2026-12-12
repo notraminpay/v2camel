@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V2Camel Telemetry & Monitoring Metrics Catalog",
+  "version": "1.0.0",
+  "samplingPolicies": {
+    "uiForeground": { "intervalMs": 1000, "ringBufferSize": 60 },
+    "backgroundScreenOn": { "intervalMs": 3000, "ringBufferSize": 0 },
+    "screenOff": { "intervalMs": 0, "paused": true }
+  },
+  "metrics": [
+    {
+      "id": "outbound_throughput_bps",
+      "name": "Per-Tag Uplink/Downlink Speed",
+      "source": "AndroidLibXrayLite.CoreController.QueryAllOutboundTrafficStats()",
+      "counterPattern": "outbound>>><tag>>>>traffic>>><uplink|downlink>",
+      "unit": "bytes/sec",
+      "aggregation": "delta / elapsedSeconds",
+      "resetOnRead": true,
+      "tags": ["proxy", "direct", "block", "custom_routing_tags"],
+      "uiBindings": ["HomeSparkline", "NotificationSpeedText", "TrafficSplitBar"]
+    },
+    {
+      "id": "session_traffic_bytes",
+      "name": "Cumulative Session Bytes",
+      "source": "TelemetryAggregator (accumulated from QueryAllOutboundTrafficStats)",
+      "unit": "bytes",
+      "uiBindings": ["HomeSessionSummary", "TrafficBreakdownCard"]
+    },
+    {
+      "id": "tun_packet_stats",
+      "name": "TUN Interface Packet & Byte Counters",
+      "source": "hev-socks5-tunnel JNI TProxyGetStats()",
+      "payload": ["tx_packets", "tx_bytes", "rx_packets", "rx_bytes"],
+      "unit": "packets / bytes",
+      "uiBindings": ["DiagnosticsTunCard"]
+    },
+    {
+      "id": "active_real_delay_ms",
+      "name": "Active Tunnel Real HTTP RTT",
+      "source": "CoreController.measureDelay(url)",
+      "unit": "ms",
+      "timeoutMs": 12000,
+      "attempts": 2,
+      "uiBindings": ["HeroLatencyPill", "DiagnosticsPanel"]
+    },
+    {
+      "id": "batch_server_delay_ms",
+      "name": "Batch Server Real-Ping / TCPing",
+      "source": "RealPingWorkerService -> SpeedtestManager.socketConnectTime / Libv2ray.measureOutboundDelay",
+      "unit": "ms",
+      "concurrencyRange": [1, 128],
+      "uiBindings": ["ServerListLatencyBadge"]
+    },
+    {
+      "id": "exit_endpoint_info",
+      "name": "Exit IP, Country & Geo Metadata",
+      "source": "SpeedtestManager.getRemoteIPInfo() via local proxy",
+      "unit": "struct(ipAddress, countryCode)",
+      "uiBindings": ["HeroExitIpChip", "DiagnosticsPanel"]
+    },
+    {
+      "id": "observatory_outbound_health",
+      "name": "PolicyGroup / Balancer Member Health",
+      "source": "Xray ObservatoryService (GetOutboundStatus) [via extended Go binding]",
+      "fields": ["outboundTag", "alive", "delay", "lastErrorReason", "lastSeenTime"],
+      "uiBindings": ["PolicyGroupHealthList"]
+    },
+    {
+      "id": "core_sys_stats",
+      "name": "Core Runtime Memory & Concurrency",
+      "source": "Xray StatsService.GetSysStats() / Go runtime.MemStats [via extended Go binding]",
+      "fields": ["numGoroutine", "numGC", "allocBytes", "sysBytes", "uptimeSeconds"],
+      "uiBindings": ["DiagnosticsCoreHealthCard"]
+    },
+    {
+      "id": "underlying_network_state",
+      "name": "Physical Upstream Network & Handover Status",
+      "source": "Android ConnectivityManager / NetworkMonitor",
+      "fields": ["transportType (WiFi|Cellular|Ethernet)", "isMetered", "handoverCount", "lastHandoverAt"],
+      "uiBindings": ["HeroNetworkBadge", "DiagnosticsNetworkCard"]
+    },
+    {
+      "id": "subscription_usage",
+      "name": "Subscription Data Quota & Expiry",
+      "source": "SubscriptionInfoParser (Subscription-Userinfo headers)",
+      "fields": ["uploadBytes", "downloadBytes", "usedBytes", "totalBytes", "expireUnixSec"],
+      "uiBindings": ["SubscriptionQuotaCard"]
+    }
+  ]
+}

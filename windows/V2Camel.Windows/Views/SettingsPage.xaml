@@ -1,0 +1,115 @@
+<Page
+    x:Class="V2Camel.Windows.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="24,16,24,24" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Spacing="14">
+            <TextBlock Text="Settings" FontSize="22" FontWeight="SemiBold" />
+
+            <!-- Appearance -->
+            <Border x:Name="CardAppearance" CornerRadius="10" BorderThickness="1" Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Appearance" FontSize="15" FontWeight="SemiBold" />
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Theme &amp; Palette" FontSize="14" />
+                            <TextBlock Text="Native Fluent Design 2 Mica with Light, Dark, or warm Shotori desert palette" FontSize="12" Opacity="0.7" />
+                        </StackPanel>
+                        <ComboBox x:Name="ThemeCombo" HorizontalAlignment="Right" Width="200" SelectionChanged="ThemeCombo_SelectionChanged">
+                            <ComboBoxItem Content="System Default" />
+                            <ComboBoxItem Content="Light" />
+                            <ComboBoxItem Content="Dark" />
+                            <ComboBoxItem Content="Shotori (Desert)" />
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Connection Engine & Core -->
+            <Border x:Name="CardEngine" CornerRadius="10" BorderThickness="1" Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Connection Engine &amp; Xray-core" FontSize="15" FontWeight="SemiBold" />
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Windows Run Mode" FontSize="14" />
+                            <TextBlock Text="System Proxy requires zero UAC. TUN Mode routes all apps via WinTUN (requires Admin)." FontSize="12" Opacity="0.7" />
+                        </StackPanel>
+                        <ComboBox x:Name="RunModeCombo" HorizontalAlignment="Right" Width="230" SelectionChanged="RunModeCombo_SelectionChanged">
+                            <ComboBoxItem Content="System Proxy (Recommended)" />
+                            <ComboBoxItem Content="TUN Mode (WinTUN)" />
+                            <ComboBoxItem Content="Proxy Only (Local)" />
+                        </ComboBox>
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Xray-core Binary" FontSize="14" />
+                            <TextBlock x:Name="XrayStatusText" Text="Checking…" FontSize="12" Opacity="0.7" />
+                        </StackPanel>
+                        <Button x:Name="DownloadXrayButton" Grid.Column="1" Click="DownloadXrayButton_Click" Style="{StaticResource AccentButtonStyle}" Content="Download Xray-core" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <NumberBox x:Name="SocksPortBox" Grid.Column="0" Header="SOCKS5 Port" Minimum="1024" Maximum="65535" ValueChanged="Ports_ValueChanged" />
+                        <NumberBox x:Name="HttpPortBox" Grid.Column="1" Header="HTTP Proxy Port" Minimum="1024" Maximum="65535" ValueChanged="Ports_ValueChanged" />
+                        <NumberBox x:Name="ApiPortBox" Grid.Column="2" Header="gRPC Stats Port" Minimum="1024" Maximum="65535" ValueChanged="Ports_ValueChanged" />
+                    </Grid>
+
+                    <ToggleSwitch x:Name="AllowLanToggle" Header="Allow LAN Connections (0.0.0.0)" Toggled="Toggles_Changed" />
+                    <ToggleSwitch x:Name="Ipv6Toggle" Header="Enable IPv6" Toggled="Toggles_Changed" />
+                </StackPanel>
+            </Border>
+
+            <!-- Routing & DNS -->
+            <Border x:Name="CardRouting" CornerRadius="10" BorderThickness="1" Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Routing &amp; DNS" FontSize="15" FontWeight="SemiBold" />
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Routing Preset" FontSize="14" />
+                            <TextBlock x:Name="RoutingSubtitle" Text="Tunnel all traffic except local LAN" FontSize="12" Opacity="0.7" />
+                        </StackPanel>
+                        <ComboBox x:Name="RoutingCombo" HorizontalAlignment="Right" Width="220" SelectionChanged="RoutingCombo_SelectionChanged">
+                            <ComboBoxItem Content="Global Proxy" />
+                            <ComboBoxItem Content="Smart Bypass (Iran)" />
+                            <ComboBoxItem Content="Smart Bypass (China)" />
+                            <ComboBoxItem Content="Smart Bypass (Russia)" />
+                            <ComboBoxItem Content="Custom Rules" />
+                        </ComboBox>
+                    </Grid>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="RemoteDnsBox" Grid.Column="0" Header="Remote DNS (DoH)" LostFocus="DnsBoxes_LostFocus" />
+                        <TextBox x:Name="DomesticDnsBox" Grid.Column="1" Header="Domestic DNS" LostFocus="DnsBoxes_LostFocus" />
+                    </Grid>
+
+                    <ToggleSwitch x:Name="SniffingToggle" Header="Traffic Sniffing (HTTP / TLS / QUIC)" Toggled="Toggles_Changed" />
+                    <ToggleSwitch x:Name="FakeDnsToggle" Header="Enable FakeDNS" Toggled="Toggles_Changed" />
+                </StackPanel>
+            </Border>
+
+            <!-- Performance & Anti-Censorship -->
+            <Border x:Name="CardPerf" CornerRadius="10" BorderThickness="1" Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Performance &amp; Anti-Censorship" FontSize="15" FontWeight="SemiBold" />
+                    <ToggleSwitch x:Name="FragmentToggle" Header="Enable TLS / REALITY Packet Fragmentation (FinalMask)" Toggled="Toggles_Changed" />
+                    <ToggleSwitch x:Name="MuxToggle" Header="Enable Mux.Cool Multiplexing" Toggled="Toggles_Changed" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

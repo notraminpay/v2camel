@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V2Camel Fluent 2 Design Tokens",
+  "version": "1.0.0",
+  "brand": {
+    "primaryHex": "#0078D4",
+    "hoverHex": "#106EBE",
+    "pressedHex": "#005A9E",
+    "tintLightHex": "#EFF6FC",
+    "tintDarkHex": "#0E2A42",
+    "accentDarkPrimaryHex": "#479EF5"
+  },
+  "colors": {
+    "light": {
+      "neutralBackground1": "#FFFFFF",
+      "neutralBackground2": "#FAFAFA",
+      "neutralBackground3": "#F5F5F5",
+      "neutralBackground4": "#F0F0F0",
+      "neutralForeground1": "#242424",
+      "neutralForeground2": "#424242",
+      "neutralForeground3": "#616161",
+      "neutralForegroundDisabled": "#BDBDBD",
+      "neutralStroke1": "#D1D1D1",
+      "neutralStroke2": "#E0E0E0",
+      "neutralStrokeAccessible": "#616161",
+      "brandBackground1": "#0078D4",
+      "brandForeground1": "#0078D4",
+      "brandForegroundOnBrand": "#FFFFFF",
+      "statusSuccessBackground": "#F1FAF1",
+      "statusSuccessForeground": "#107C10",
+      "statusWarningBackground": "#FFF9F5",
+      "statusWarningForeground": "#BC4B09",
+      "statusDangerBackground": "#FDF3F4",
+      "statusDangerForeground": "#C50F1F",
+      "telemetryDownload": "#0078D4",
+      "telemetryUpload": "#038387",
+      "telemetryDirect": "#8764B8",
+      "telemetryBlocked": "#C50F1F"
+    },
+    "dark": {
+      "neutralBackground1": "#1F1F1F",
+      "neutralBackground2": "#141414",
+      "neutralBackground3": "#292929",
+      "neutralBackground4": "#333333",
+      "neutralForeground1": "#FFFFFF",
+      "neutralForeground2": "#D6D6D6",
+      "neutralForeground3": "#ADADAD",
+      "neutralForegroundDisabled": "#5C5C5C",
+      "neutralStroke1": "#525252",
+      "neutralStroke2": "#3D3D3D",
+      "neutralStrokeAccessible": "#ADADAD",
+      "brandBackground1": "#2886DE",
+      "brandForeground1": "#479EF5",
+      "brandForegroundOnBrand": "#FFFFFF",
+      "statusSuccessBackground": "#0E290E",
+      "statusSuccessForeground": "#54B054",
+      "statusWarningBackground": "#331A09",
+      "statusWarningForeground": "#F7630C",
+      "statusDangerBackground": "#3B0D12",
+      "statusDangerForeground": "#F87171",
+      "telemetryDownload": "#479EF5",
+      "telemetryUpload": "#4FD1C5",
+      "telemetryDirect": "#B4A0FF",
+      "telemetryBlocked": "#F87171"
+    }
+  },
+  "cornerRadiusDp": {
+    "none": 0,
+    "small": 2,
+    "medium": 4,
+    "large": 8,
+    "xlarge": 12,
+    "pill": 9999
+  },
+  "spacingDp": {
+    "xxs": 2,
+    "xs": 4,
+    "s": 8,
+    "m": 12,
+    "l": 16,
+    "xl": 20,
+    "xxl": 24,
+    "xxxl": 32
+  },
+  "elevationDp": {
+    "shadow2": 2,
+    "shadow4": 4,
+    "shadow8": 8,
+    "shadow16": 16,
+    "shadow28": 28
+  },
+  "typography": {
+    "display": { "sizeSp": 28, "lineHeightSp": 36, "weight": 600 },
+    "title1": { "sizeSp": 24, "lineHeightSp": 32, "weight": 600 },
+    "title2": { "sizeSp": 20, "lineHeightSp": 28, "weight": 600 },
+    "subtitle1": { "sizeSp": 16, "lineHeightSp": 22, "weight": 600 },
+    "body1Strong": { "sizeSp": 14, "lineHeightSp": 20, "weight": 600 },
+    "body1": { "sizeSp": 14, "lineHeightSp": 20, "weight": 400 },
+    "caption1Strong": { "sizeSp": 12, "lineHeightSp": 16, "weight": 600 },
+    "caption1": { "sizeSp": 12, "lineHeightSp": 16, "weight": 400 },
+    "caption2": { "sizeSp": 10, "lineHeightSp": 14, "weight": 400 }
+  },
+  "motion": {
+    "durationFastMs": 100,
+    "durationNormalMs": 200,
+    "durationSlowMs": 300,
+    "easeOutCubicBezier": [0.0, 0.0, 0.2, 1.0],
+    "easeInCubicBezier": [0.4, 0.0, 1.0, 1.0],
+    "easeInOutCubicBezier": [0.4, 0.0, 0.2, 1.0]
+  }
+}

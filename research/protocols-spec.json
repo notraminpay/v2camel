@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V2Camel Protocol & Feature Specification",
+  "version": "1.0.0",
+  "baseline": {
+    "v2rayNG": "2.4.5",
+    "xrayCore": "26.11.9",
+    "v2rayCore": "5.57.2",
+    "androidLibXrayLite": 40
+  },
+  "protocols": [
+    {
+      "id": "vless",
+      "displayName": "VLESS",
+      "uriSchemes": ["vless://"],
+      "cores": ["xray", "v2fly"],
+      "supportsMux": true,
+      "muxDisabledWhen": ["flow != empty", "network == xhttp"],
+      "fields": {
+        "auth": ["id (UUID)"],
+        "protocolSpecific": ["flow (xtls-rprx-vision | xtls-rprx-vision-udp443)", "encryption (none | post-quantum native)"],
+        "transports": ["tcp", "xhttp", "ws", "httpupgrade", "grpc", "kcp", "xdrive", "h2 (v2fly only)"],
+        "security": ["none", "tls", "reality"]
+      }
+    },
+    {
+      "id": "vmess",
+      "displayName": "VMess",
+      "uriSchemes": ["vmess://"],
+      "uriFormats": ["base64_json_v2", "standard_uri"],
+      "cores": ["xray", "v2fly"],
+      "supportsMux": true,
+      "muxDisabledWhen": ["network == xhttp"],
+      "fields": {
+        "auth": ["id (UUID)", "alterId (0 for AEAD)"],
+        "protocolSpecific": ["security (auto | aes-128-gcm | chacha20-poly1305 | none | zero)"],
+        "transports": ["tcp", "xhttp", "ws", "httpupgrade", "grpc", "kcp", "xdrive", "h2 (v2fly only)", "quic (v2fly only)"],
+        "security": ["none", "tls"]
+      }
+    },
+    {
+      "id": "trojan",
+      "displayName": "Trojan",
+      "uriSchemes": ["trojan://"],
+      "cores": ["xray", "v2fly"],
+      "supportsMux": false,
+      "fields": {
+        "auth": ["password"],
+        "protocolSpecific": ["flow (optional)"],
+        "transports": ["tcp", "xhttp", "ws", "httpupgrade", "grpc", "kcp"],
+        "security": ["none", "tls", "reality"]
+      }
+    },
+    {
+      "id": "shadowsocks",
+      "displayName": "Shadowsocks / SS-2022",
+      "uriSchemes": ["ss://"],
+      "uriFormats": ["sip002", "legacy_base64"],
+      "cores": ["xray", "v2fly"],
+      "supportsMux": false,
+      "ciphers": [
+        "aes-128-gcm",
+        "aes-256-gcm",
+        "chacha20-ietf-poly1305",
+        "xchacha20-ietf-poly1305",
+        "none",
+        "2022-blake3-aes-128-gcm",
+        "2022-blake3-aes-256-gcm",
+        "2022-blake3-chacha20-poly1305"
+      ],
+      "sip002PluginSupport": ["obfs-local (obfs=http)"],
+      "transports": ["tcp", "ws", "httpupgrade", "grpc", "kcp"],
+      "security": ["none", "tls"]
+    },
+    {
+      "id": "hysteria2",
+      "displayName": "Hysteria 2",
+      "uriSchemes": ["hysteria2://", "hy2://"],
+      "cores": ["xray", "v2fly"],
+      "supportsMux": false,
+      "xrayMapping": {
+        "outboundProtocol": "hysteria",
+        "outboundVersion": 2,
+        "streamNetwork": "hysteria",
+        "alpn": "h3"
+      },
+      "fields": {
+        "auth": ["password"],
+        "obfs": ["none", "salamander", "gecko (minPacketSize, maxPacketSize)"],
+        "portHopping": ["mport", "portHoppingInterval (udphop finalmask, min 5s)"],
+        "congestion": ["brutal (upMbps / downMbps)"],
+        "security": ["tls (pinSHA256 / pcs supported)"]
+      }
+    },
+    {
+      "id": "wireguard",
+      "displayName": "WireGuard",
+      "uriSchemes": ["wireguard://"],
+      "fileFormats": ["wg-quick .conf ([Interface]/[Peer])"],
+      "cores": ["xray", "v2fly"],
+      "supportsMux": false,
+      "fields": {
+        "auth": ["secretKey", "publicKey", "preSharedKey (optional)"],
+        "network": ["localAddress (v4/v6 CIDR)", "mtu (default 1420)", "remoteDNS", "reserved (3-byte int list)"],
+        "finalmask": ["optional fm / finalmask JSON"]
+      }
+    },
+    {
+      "id": "masque",
+      "displayName": "MASQUE",
+      "uriSchemes": ["masque://"],
+      "cores": ["xray"],
+      "supportsMux": false,
+      "fields": {
+        "transport": ["alpn (h3 | h2)", "host", "path", "headers (JSON map)"],
+        "warp": ["secretKey", "publicKey", "localAddress (v4/v6)", "remoteDNS"],
+        "security": ["tls (strict, allowInsecure always false)"]
+      }
+    },
+    {
+      "id": "socks",
+      "displayName": "SOCKS (4/4A/5)",
+      "uriSchemes": ["socks://", "socks4://", "socks5://"],
+      "cores": ["xray", "v2fly"],
+      "supportsMux": false,
+      "fields": {
+        "auth": ["username (optional)", "password (optional)"]
+      }
+    },
+    {
+      "id": "http",
+      "displayName": "HTTP Proxy",
+      "uriSchemes": ["http://"],
+      "cores": ["xray", "v2fly"],
+      "supportsMux": false,
+      "fields": {
+        "auth": ["username (optional)", "password (optional)"]
+      }
+    },
+    {
+      "id": "policygroup",
+      "displayName": "Policy Group (Balancer)",
+      "uriSchemes": ["v2rayn:// (ConfigType=101)"],
+      "cores": ["xray", "v2fly"],
+      "strategies": [
+        { "type": "leastPing", "observatory": "standard" },
+        { "type": "leastLoad", "observatory": "burstObservatory" },
+        { "type": "random", "observatory": "optional" },
+        { "type": "roundRobin", "observatory": "optional" }
+      ],
+      "fields": ["subscriptionId", "regexFilter", "fallbackTag", "testOutbounds"]
+    },
+    {
+      "id": "proxychain",
+      "displayName": "Proxy Chain (Multi-Hop)",
+      "uriSchemes": ["v2rayn:// (ConfigType=102)"],
+      "cores": ["xray", "v2fly"],
+      "mechanism": "streamSettings.sockopt.dialerProxy chaining"
+    },
+    {
+      "id": "custom",
+      "displayName": "Custom Full Config / Outbound JSON",
+      "uriSchemes": [],
+      "cores": ["xray", "v2fly"],
+      "postProcessing": ["inject stats/policy", "resolve process pkg->UID", "inject tun inbound if needed"]
+    }
+  ],
+  "transports": [
+    {
+      "id": "tcp",
+      "aliases": ["raw"],
+      "cores": ["xray", "v2fly"],
+      "headerTypes": ["none", "http"]
+    },
+    {
+      "id": "xhttp",
+      "aliases": ["splithttp"],
+      "cores": ["xray"],
+      "modes": ["auto", "packet-up", "stream-up", "stream-one"],
+      "fields": ["host", "path", "mode", "extra (xmux, downloadSettings, headers)"]
+    },
+    {
+      "id": "ws",
+      "aliases": ["websocket"],
+      "cores": ["xray (deprecated warning)", "v2fly"],
+      "fields": ["host", "path", "headers", "maxEarlyData", "useBrowserForwarding"]
+    },
+    {
+      "id": "httpupgrade",
+      "cores": ["xray (deprecated warning)", "v2fly"],
+      "fields": ["host", "path", "acceptProxyProtocol"]
+    },
+    {
+      "id": "grpc",
+      "cores": ["xray (deprecated warning)", "v2fly"],
+      "modes": ["gun", "multi"],
+      "fields": ["serviceName", "authority", "multiMode", "idle_timeout", "health_check_timeout"]
+    },
+    {
+      "id": "kcp",
+      "aliases": ["mkcp"],
+      "cores": ["xray", "v2fly"],
+      "headerTypes": ["none", "srtp", "utp", "wechat-video", "dtls", "wireguard", "dns"],
+      "fields": ["mtu", "tti", "seed", "uplinkCapacity", "downlinkCapacity", "congestion"]
+    },
+    {
+      "id": "hysteria",
+      "cores": ["xray"],
+      "fields": ["version=2", "auth", "finalmask (salamander/gecko, udphop, quicParams)"]
+    },
+    {
+      "id": "masque",
+      "cores": ["xray"],
+      "fields": ["host", "path", "headers", "warp"]
+    },
+    {
+      "id": "xdrive",
+      "cores": ["xray"],
+      "services": ["google-drive", "s3"],
+      "requiresMuxCool": true,
+      "fields": ["service", "remoteFolder", "secrets", "xdriveExtra"]
+    },
+    {
+      "id": "h2",
+      "aliases": ["http"],
+      "cores": ["v2fly"],
+      "removedInXray": true
+    },
+    {
+      "id": "quic",
+      "cores": ["v2fly"],
+      "removedInXray": true
+    },
+    {
+      "id": "v2fly_experimental",
+      "transports": ["domainsocket", "dtls", "meek", "mekya", "gdocsviewer", "rrpit", "tlsmirror"],
+      "cores": ["v2fly"]
+    }
+  ],
+  "security": {
+    "tls": {
+      "uriParams": ["sni", "alpn", "fp", "ech", "vcn", "pcs", "insecure", "allowInsecure", "allow_insecure"],
+      "utlsFingerprints": ["chrome", "firefox", "safari", "ios", "android", "edge", "360", "qq", "random", "randomized"]
+    },
+    "reality": {
+      "cores": ["xray"],
+      "supportedTransports": ["tcp", "raw", "xhttp", "splithttp", "grpc"],
+      "uriParams": ["sni", "fp", "pbk", "sid", "spx", "pqv (mldsa65Verify)"]
+    },
+    "finalmask": {
+      "cores": ["xray"],
+      "uriParam": "fm",
+      "tcpMasks": ["fragment", "header/custom", "sudoku", "proxyprotocol", "filter"],
+      "udpMasks": ["noise", "salamander", "gecko", "udphop", "mkcp-legacy", "mkcp/original", "mkcp/aes128gcm", "mkcp/header", "xdns", "xicmp", "xmc", "realm"],
+      "quicCongestion": ["brutal", "bbr", "reno", "force-brutal"]
+    }
+  },
+  "routing": {
+    "domainStrategies": ["AsIs", "IPIfNonMatch", "IPOnDemand"],
+    "builtinOutboundTags": ["proxy", "direct", "block"],
+    "ruleFields": ["ip", "domain", "process", "port", "network", "protocol", "outboundTag", "balancerTag"],
+    "presets": ["custom_routing_white", "custom_routing_white_iran", "custom_routing_white_russia", "custom_routing_black", "custom_routing_global"]
+  }
+}
